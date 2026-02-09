@@ -1,0 +1,8 @@
+{
+  "name": "AI 智能成片V2",
+  "description": "一个专业的 AI 视频创作工具，支持图书信息一键导入、AI 智能文案生成与时长动态校准，极简 B 端风格设计。",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

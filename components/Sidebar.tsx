@@ -1,0 +1,161 @@
+
+import React, { useState } from 'react';
+import { BookInfo, VideoMaterial, StickerConfig, AudioSettings } from '../types';
+import MaterialGrid from './MaterialGrid';
+import CopywritingArea from './CopywritingArea';
+import AudioSelector from './AudioSelector';
+import StickerSelector from './StickerSelector';
+import StickerLibraryModal from './StickerLibraryModal';
+import AudioLibraryDrawer from './AudioLibraryDrawer';
+import { TEXT_TITLE_COLOR } from '../constants';
+
+interface SidebarProps {
+  bookInfo: BookInfo | null;
+  onOpenBookModal: () => void;
+  onDemoAction: (action: 'fill' | 'clear') => void;
+  materials: VideoMaterial[];
+  onMaterialsChange: (mats: VideoMaterial[]) => void;
+  copyText: string;
+  onCopyTextChange: (text: string) => void;
+  totalMaterialDuration: number;
+  textDuration: number;
+  /* Updated to use audioSettings instead of selectedVoice */
+  audioSettings: AudioSettings;
+  onAudioSettingsChange: (settings: AudioSettings) => void;
+  stickerConfig: StickerConfig;
+  onStickerConfigChange: (config: StickerConfig) => void;
+  onStartGenerate: () => void;
+  isGenerating: boolean;
+}
+
+const Sidebar: React.FC<SidebarProps> = ({ 
+  bookInfo, 
+  onOpenBookModal, 
+  onDemoAction,
+  materials,
+  onMaterialsChange,
+  copyText,
+  onCopyTextChange,
+  totalMaterialDuration,
+  textDuration,
+  audioSettings,
+  onAudioSettingsChange,
+  stickerConfig,
+  onStickerConfigChange,
+  onStartGenerate,
+  isGenerating
+}) => {
+  const [isStickerModalOpen, setIsStickerModalOpen] = useState(false);
+  const [drawerType, setDrawerType] = useState<'bgm' | 'voice' | null>(null);
+
+  const isMatch = Math.abs(textDuration - totalMaterialDuration) < 2;
+  const canGenerate = materials.length > 0 && copyText.length > 0 && isMatch;
+  const weakLinearBtnClass = "w-full h-[40px] px-4 rounded-[8px] bg-[#F1F4FF] border border-[#A5B4FF] text-[#3B5BFF] text-[13px] font-medium transition-all hover:bg-[#E8ECFF] hover:border-[#899DFF] flex items-center justify-center gap-2 active:scale-[0.98]";
+
+  return (
+    <aside className="w-[400px] border-r border-gray-100 flex flex-col bg-white overflow-hidden shadow-sm">
+      <div className="flex-1 overflow-y-auto px-5 py-6 space-y-8 pb-32">
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[16px] font-bold" style={{ color: TEXT_TITLE_COLOR }}>图书信息</h2>
+            <button onClick={() => onDemoAction(bookInfo ? 'clear' : 'fill')} className="text-gray-400 text-[13px] hover:text-[#3B5BFF]">
+              {bookInfo ? '清空' : '示例'}
+            </button>
+          </div>
+          {bookInfo ? (
+            <div className="bg-[#F8FAFF] border border-[#EDF2FF] rounded-[16px] p-5 shadow-sm">
+              <div className="flex items-baseline gap-2 mb-2 min-w-0">
+                <span className="font-bold text-[#1F2937] text-[15px] truncate max-w-[70%]">{bookInfo.title}</span>
+                <span className="text-[12px] text-gray-400 truncate flex-1">{bookInfo.author}</span>
+              </div>
+              <div className="text-[12px] text-gray-500 mb-4 leading-relaxed h-[36px] overflow-hidden">
+                {bookInfo.description}
+              </div>
+              <button onClick={onOpenBookModal} className={weakLinearBtnClass}>
+                <i className="fa-regular fa-pen-to-square text-[12px]"></i>修改图书信息
+              </button>
+            </div>
+          ) : (
+            <div className="border border-dashed border-gray-200 rounded-[16px] p-8 flex flex-col items-center justify-center bg-gray-50/20">
+              <i className="fa-solid fa-book-open text-gray-200 text-3xl mb-3"></i>
+              <button onClick={onOpenBookModal} className={weakLinearBtnClass}>
+                <i className="fa-solid fa-plus text-[12px]"></i>填写图书信息
+              </button>
+            </div>
+          )}
+        </section>
+
+        <section>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[16px] font-bold" style={{ color: TEXT_TITLE_COLOR }}>素材与文案</h2>
+            {materials.length > 0 && <button onClick={() => onMaterialsChange([])} className="text-gray-400 text-[13px] hover:text-red-400">清空</button>}
+          </div>
+          <MaterialGrid materials={materials} onChange={onMaterialsChange} />
+          <div className="mt-6">
+            <h3 className="text-[14px] font-bold text-gray-700 mb-3 ml-1">口播文案</h3>
+            <CopywritingArea 
+              text={copyText} 
+              onChange={onCopyTextChange}
+              materialDuration={totalMaterialDuration}
+              textDuration={textDuration}
+              bookInfo={bookInfo}
+              onOpenBookModal={onOpenBookModal}
+            />
+          </div>
+        </section>
+
+        <section>
+          <StickerSelector 
+            config={stickerConfig} 
+            onSelect={onStickerConfigChange}
+            onOpenModal={() => setIsStickerModalOpen(true)}
+          />
+        </section>
+
+        <section>
+          <h2 className="text-[16px] font-bold mb-4" style={{ color: TEXT_TITLE_COLOR }}>音频与音色</h2>
+          {/* Updated AudioSelector to match its required props */}
+          <AudioSelector 
+            settings={audioSettings} 
+            onChange={onAudioSettingsChange}
+            onOpenDrawer={(type) => setDrawerType(type)}
+          />
+        </section>
+      </div>
+
+      <div className="p-5 border-t border-gray-100 bg-white sticky bottom-0 z-20">
+        <button 
+          onClick={onStartGenerate}
+          disabled={isGenerating || !canGenerate}
+          className={`w-full h-[40px] rounded-[4px] text-white font-normal text-[14px] transition-all flex items-center justify-center gap-2 ${
+            isGenerating || !canGenerate ? 'bg-gray-300 cursor-not-allowed shadow-none' : 'bg-[#3B5BFF] hover:bg-[#2A48E6] shadow-sm'
+          }`}
+        >
+          {isGenerating ? '正在合成视频...' : '开始合成视频'}
+        </button>
+      </div>
+
+      <StickerLibraryModal 
+        isOpen={isStickerModalOpen}
+        onClose={() => setIsStickerModalOpen(false)}
+        onSelect={onStickerConfigChange}
+        currentConfig={stickerConfig}
+      />
+
+      {drawerType && (
+        <AudioLibraryDrawer 
+          isOpen={!!drawerType}
+          type={drawerType}
+          onClose={() => setDrawerType(null)}
+          selectedId={drawerType === 'bgm' ? audioSettings.bgmId : audioSettings.voiceId}
+          onSelect={(opt) => {
+            if (drawerType === 'bgm') onAudioSettingsChange({ ...audioSettings, bgmId: opt.id });
+            else onAudioSettingsChange({ ...audioSettings, voiceId: opt.id });
+          }}
+        />
+      )}
+    </aside>
+  );
+};
+
+export default Sidebar;
