@@ -55,37 +55,49 @@ const PreviewArea: React.FC<PreviewAreaProps> = ({ isGenerating, videoUrl, stick
           </div>
         </div>
       ) : (
-        <div className={`relative bg-black overflow-hidden transition-all duration-500 ${
-          sticker 
-            ? (sticker.ratio === '3:4' 
-                ? 'w-full max-w-[500px] aspect-[3/4] rounded-[40px] border-[8px] border-white shadow-[0_40px_80px_-20px_rgba(0,0,0,0.3)]' 
-                : 'w-full max-w-[380px] aspect-[9/16] rounded-[40px] border-[8px] border-white shadow-[0_40px_80px_-20px_rgba(0,0,0,0.3)]')
-            : 'w-full max-w-[640px] aspect-[16/9] rounded-2xl border border-gray-200 shadow-sm bg-gray-900'
-        }`}>
-          {videoUrl ? (
-            <video 
-              src={videoUrl} 
-              controls 
-              autoPlay
-              loop
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-gray-800/40">
-              <i className={`fa-solid fa-clapperboard opacity-20 mb-4 ${sticker ? 'text-4xl' : 'text-3xl'}`}></i>
-              <span className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-40">
-                {sticker ? 'Mobile Preview' : 'Standard Preview'}
-              </span>
-            </div>
-          )}
-
-          {sticker && (
-            <div className="absolute inset-0 pointer-events-none z-10 animate-in fade-in duration-700">
-              <img 
-                src={sticker.previewUrl} 
-                className="w-full h-full object-cover opacity-95" 
-                alt="Sticker Overlay" 
+        <div className="flex flex-col items-center w-full max-w-4xl">
+          <div className={`relative bg-black overflow-hidden transition-all duration-500 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.3)] ${
+            sticker 
+              ? (sticker.ratio === '3:4' 
+                  ? 'w-full max-w-[500px] aspect-[3/4] rounded-[40px] border-[8px] border-white' 
+                  : 'w-full max-w-[380px] aspect-[9/16] rounded-[40px] border-[8px] border-white')
+              : 'w-full max-w-[640px] aspect-[16/9] rounded-2xl border border-gray-200 bg-gray-900'
+          }`}>
+            {videoUrl ? (
+              <video 
+                src={videoUrl} 
+                controls 
+                autoPlay
+                loop
+                className="w-full h-full object-cover"
               />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center text-gray-800/40">
+                <i className={`fa-solid fa-clapperboard opacity-20 mb-4 ${sticker ? 'text-4xl' : 'text-3xl'}`}></i>
+                <span className="text-[10px] uppercase tracking-[0.2em] font-bold opacity-40">
+                  {sticker ? 'Mobile Preview' : 'Standard Preview'}
+                </span>
+              </div>
+            )}
+
+            {sticker && (
+              <div className="absolute inset-0 pointer-events-none z-10 animate-in fade-in duration-700">
+                <img 
+                  src={sticker.previewUrl} 
+                  className="w-full h-full object-cover opacity-95" 
+                  alt="Sticker Overlay" 
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Download Button below video - Only visible when video exists */}
+          {videoUrl && (
+            <div className="mt-8 w-full flex justify-center animate-in slide-in-from-bottom duration-500">
+              <button className="h-[48px] px-12 bg-[#3B5BFF] hover:bg-[#2A48E6] text-white rounded-full font-bold text-[15px] shadow-xl shadow-blue-500/20 flex items-center gap-3 active:scale-95 transition-all">
+                <i className="fa-solid fa-download"></i>
+                立即下载成片
+              </button>
             </div>
           )}
         </div>

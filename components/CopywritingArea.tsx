@@ -198,7 +198,7 @@ const CopywritingArea: React.FC<CopywritingAreaProps> = ({
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => { setIsFocused(true); setErrorMsg(null); }}
           onBlur={() => setIsFocused(false)}
-          placeholder="请输入口播文案，或点击 AI 创作文案智能生成"
+          placeholder="请在填写图书信息后输入或智能生成文案。"
           className="w-full bg-transparent border-none p-4 text-[14px] outline-none leading-relaxed placeholder:text-gray-300 resize-none min-h-[120px]"
         />
 

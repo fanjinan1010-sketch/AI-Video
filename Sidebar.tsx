@@ -108,8 +108,16 @@ const Sidebar: React.FC<SidebarProps> = ({
 
           {/* 素材与文案 */}
           <section>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2 mb-4">
               <h2 className="text-[16px] font-bold" style={{ color: TEXT_TITLE_COLOR }}>素材与文案</h2>
+              <div className="relative group/tip">
+                <i className="fa-solid fa-circle-info text-gray-300 text-[14px] cursor-help hover:text-blue-500 transition-colors"></i>
+                <div className="absolute left-0 bottom-full mb-2 w-[280px] p-3 bg-gray-900/90 backdrop-blur-md text-white text-[12px] leading-relaxed rounded-xl shadow-2xl opacity-0 group-hover/tip:opacity-100 pointer-events-none transition-all duration-300 z-50">
+                  素材和文案的智能匹配规则：系统会固定视频总时长，素材不循环播放。建议使用 AI 优化文案长度，让口播节奏与画面时长自然匹配。
+                  <div className="absolute top-full left-1.5 -translate-y-px border-8 border-transparent border-t-gray-900/90"></div>
+                </div>
+              </div>
+              <div className="flex-1"></div>
               {materials.length > 0 && <button onClick={() => onMaterialsChange([])} className="text-gray-400 text-[13px] hover:text-red-400">清空</button>}
             </div>
             <MaterialGrid materials={materials} onChange={onMaterialsChange} />

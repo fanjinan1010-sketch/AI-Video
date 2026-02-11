@@ -109,7 +109,7 @@ const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
       case 'GENERATING':
         return (
           <div className="flex items-center gap-4">
-            <button className={disabledBtnClass}>查看</button>
+            <button className={disabledBtnClass} disabled>查看</button>
             <button onClick={(e) => { e.stopPropagation(); onCreateCopy(item); }} className={secondaryBtnClass}>创建副本</button>
           </div>
         );
@@ -117,7 +117,6 @@ const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
         return (
           <div className="flex items-center gap-4">
             <button onClick={(e) => { e.stopPropagation(); onSelect(item, true); }} className={primaryBtnClass}>查看</button>
-            <button onClick={(e) => { e.stopPropagation(); onSelect(item, false); }} className={secondaryBtnClass}>编辑</button>
             <button onClick={(e) => { e.stopPropagation(); onCreateCopy(item); }} className={secondaryBtnClass}>创建副本</button>
             <button className={secondaryBtnClass}>下载</button>
           </div>
@@ -142,7 +141,7 @@ const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
         {/* Header */}
         <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between shrink-0">
           <h2 className="text-lg font-bold text-gray-800">历史记录</h2>
-          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-400">
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-400 transition-all">
             <i className="fa-solid fa-xmark"></i>
           </button>
         </div>
